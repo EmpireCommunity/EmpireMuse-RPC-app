@@ -1,106 +1,106 @@
 # EmpireMuse RPC App
 
-A desktop app that shows Discord Rich Presence for the [EmpireMuse](https://github.com/EmpireCommunity/EmpireMuse) music bot. It is a fork of [MuseHeart-MusicBot-RPC-app](https://github.com/zRitsu/MuseHeart-MusicBot-RPC-app) by zRitsu.
+Aplicativo de desktop que mostra no seu perfil do Discord (Rich Presence) a música que o bot [EmpireMuse](https://github.com/EmpireCommunity/EmpireMuse) está tocando. É um fork do [MuseHeart-MusicBot-RPC-app](https://github.com/zRitsu/MuseHeart-MusicBot-RPC-app), de zRitsu.
 
-### Presence Preview:
+### Prévia da presença
 [![](https://i.ibb.co/6tVbfFH/image.png)](https://i.ibb.co/6tVbfFH/image.png)
 
-### App Preview:
+### Prévia do aplicativo
 [![](https://i.ibb.co/4RmDwS1G/image.png)](https://i.ibb.co/4RmDwS1G/image.png)
 
 ---
 
-## Requirements
+## Requisitos
 
-- Discord running on your PC
-- EmpireMuse, or another music bot based on [MuseHeart-MusicBot](https://github.com/zRitsu/MuseHeart-MusicBot)
-- Python 3.10+ (if running from source)
+- Discord aberto no seu PC
+- EmpireMuse, ou outro bot de música baseado no [MuseHeart-MusicBot](https://github.com/zRitsu/MuseHeart-MusicBot)
+- Python 3.10 ou mais novo (só para rodar pelo código-fonte)
 
 ---
 
-## Installation
+## Instalação
 
-### Option 1 — Pre-built executable (Windows only)
+### Opção 1: executável pronto (só Windows)
 
-Download `musicbot_rpc.zip` from the [releases page](https://github.com/EmpireCommunity/EmpireMuse-RPC-app/releases), check it against `SHA256SUMS.txt`, extract it and run `musicbot_rpc.exe`.
+Baixe o `musicbot_rpc.zip` na [página de releases](https://github.com/EmpireCommunity/EmpireMuse-RPC-app/releases), confira o arquivo com o `SHA256SUMS.txt`, extraia e abra o `musicbot_rpc.exe`.
 
-### Option 2 — Run from source
+### Opção 2: pelo código-fonte
 
-1. Download this repository as a ZIP (click **Code → Download ZIP**) and extract it, or clone it:
+1. Baixe este repositório em ZIP (**Code → Download ZIP**) e extraia, ou clone:
    ```
    git clone https://github.com/EmpireCommunity/EmpireMuse-RPC-app
    ```
-2. Install dependencies:
+2. Instale as dependências:
    ```
    python -m pip install -r requirements.txt
    ```
-3. Start the app:
+3. Abra o aplicativo:
    ```
    python rpc_client.py
    ```
 
-### Option 3 — Build your own executable
+### Opção 3: gere o seu executável
 
-Double-click `build.bat` (recommended), or run:
+Dê dois cliques no `build.bat` (recomendado) ou rode:
 ```
 pyinstaller rpc_client.py
 ```
-The compiled executable will be placed in the `builds/` folder.
+O executável fica na pasta `builds/`.
 
 ---
 
-## Setup
+## Configuração
 
-### 1. WebSocket URL
+### 1. Endereço do WebSocket
 
-You need the WebSocket URL of the server where your music bot is running.
+Você precisa do endereço WebSocket do servidor em que o bot está rodando.
 
-- **Local bot** (default `.env` settings):
+- **Bot local** (`.env` padrão):
   ```
   ws://localhost/ws
   ```
-- **Hosted bot** (e.g. on a VPS or cloud service): the URL is shown on the bot's rendered web page.
+- **Bot hospedado** (por exemplo, numa VPS ou na nuvem): o endereço aparece na página web do bot.
 
   [![](https://i.ibb.co/n80PT0L/image.png)](https://i.ibb.co/n80PT0L/image.png)
 
-Add the URL in the **Socket Settings** tab.
+Adicione o endereço na aba **Socket Settings**.
 
-### 2. Access token
+### 2. Token de acesso
 
-Get your RPC token from the bot using the `/rich_presence` slash command (or by mentioning the bot: `@bot richpresence`), then paste it in the **Socket Settings** tab.
+Pegue o seu token de RPC com o comando `/rich_presence` do bot (ou mencionando o bot: `@bot richpresence`) e cole na aba **Socket Settings**. O token é pessoal: não o compartilhe.
 
-### 3. Start
+### 3. Iniciar
 
-Click **Start Presence** — your Discord activity will update automatically while music is playing.
+Clique em **Iniciar Presence**. A sua atividade no Discord passa a acompanhar a música que estiver tocando.
 
 ---
 
-## Auto-start
+## Início automático
 
-You can pass `-autostart <seconds>` to launch presence automatically on startup (minimum 15 seconds):
+Use `-autostart <segundos>` para iniciar a presença sozinha ao abrir o aplicativo (mínimo de 15 segundos):
 ```
 python rpc_client.py -autostart 15
 ```
-The window will minimize to the system tray and presence will start after the given delay.
+A janela é minimizada para a bandeja do sistema, e a presença começa depois desse tempo.
 
 ---
 
-## Customization
+## Personalização
 
-All settings are saved to `config.json` and can be changed through the GUI:
+As configurações ficam no `config.json` e podem ser mudadas pela interface:
 
-- **Display** — activity type (Playing / Listening / Watching / Competing), status display field, thumbnail, platform icon, guild name, queue text
-- **Buttons** — listen button, playlist button, album button, Last.FM button, listen-along button, bot invite; drag-and-drop priority order
-- **Blacklists** — hide presence for specific track titles, uploaders, or playlist names (separate entries with `||`)
-- **Assets** — override icon URLs for loop, pause, play, stream, and idle states
-- **App ID** — optionally override the Discord application ID used for presence
+- **Exibição:** tipo de atividade (jogando, ouvindo, assistindo ou competindo), campo mostrado no status, miniatura, ícone da plataforma, nome do servidor e texto da fila
+- **Botões:** ouvir, playlist, álbum, Last.FM, ouvir junto e convite do bot; arraste para mudar a prioridade
+- **Blacklists:** esconde a presença para certos títulos, autores ou nomes de playlist (separe com `||`)
+- **Assets:** troca os endereços dos ícones de repetição, pausa, reprodução, transmissão e espera
+- **ID do aplicativo:** troca, se você quiser, o ID da aplicação do Discord usada na presença
 
-### Adding languages
+### Adicionar idiomas
 
-Create a JSON file in a `langs/` folder next to the script, named after the language code (e.g. `es.json`). Any keys defined there will override or extend the built-in translations.
+Crie um arquivo JSON numa pasta `langs/`, ao lado do script, com o código do idioma no nome (por exemplo, `es.json`). As chaves definidas nele substituem ou completam as traduções que já vêm no aplicativo.
 
 ---
 
-## Troubleshooting
+## Problemas
 
-If you run into any issues, ask on the [EmpireHUB Discord server](https://empirecommunity.org/discord) with a description of the problem and any relevant log output from the app.
+Se algo der errado, peça ajuda no [servidor EmpireHUB no Discord](https://empirecommunity.org/discord), com a descrição do problema e os registros do aplicativo. Apague o token dos registros antes de enviar.
