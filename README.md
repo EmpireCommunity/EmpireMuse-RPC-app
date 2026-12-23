@@ -1,6 +1,6 @@
-# MuseHeart-MusicBot RPC App
+# EmpireMuse RPC App
 
-A desktop app that shows Discord Rich Presence for music bots running on the [MuseHeart-MusicBot](https://github.com/zRitsu/MuseHeart-MusicBot) source.
+A desktop app that shows Discord Rich Presence for the [EmpireMuse](https://github.com/EmpireCommunity/EmpireMuse) music bot. It is a fork of [MuseHeart-MusicBot-RPC-app](https://github.com/zRitsu/MuseHeart-MusicBot-RPC-app) by zRitsu.
 
 ### Presence Preview:
 [![](https://i.ibb.co/6tVbfFH/image.png)](https://i.ibb.co/6tVbfFH/image.png)
@@ -13,7 +13,7 @@ A desktop app that shows Discord Rich Presence for music bots running on the [Mu
 ## Requirements
 
 - Discord running on your PC
-- A music bot based on [MuseHeart-MusicBot](https://github.com/zRitsu/MuseHeart-MusicBot)
+- EmpireMuse, or another music bot based on [MuseHeart-MusicBot](https://github.com/zRitsu/MuseHeart-MusicBot)
 - Python 3.10+ (if running from source)
 
 ---
@@ -22,13 +22,13 @@ A desktop app that shows Discord Rich Presence for music bots running on the [Mu
 
 ### Option 1 — Pre-built executable (Windows only)
 
-Download the latest `.exe` from the [releases page](https://github.com/zRitsu/Discord-MusicBot-RPC/releases) and run it directly.
+Download `musicbot_rpc.zip` from the [releases page](https://github.com/EmpireCommunity/EmpireMuse-RPC-app/releases), check it against `SHA256SUMS.txt`, extract it and run `musicbot_rpc.exe`.
 
 ### Option 2 — Run from source
 
 1. Download this repository as a ZIP (click **Code → Download ZIP**) and extract it, or clone it:
    ```
-   git clone https://github.com/zRitsu/MuseHeart-MusicBot-RPC-app
+   git clone https://github.com/EmpireCommunity/EmpireMuse-RPC-app
    ```
 2. Install dependencies:
    ```
@@ -103,4 +103,4 @@ Create a JSON file in a `langs/` folder next to the script, named after the lang
 
 ## Troubleshooting
 
-If you run into any issues, open an [issue](https://github.com/zRitsu/Discord-MusicBot-RPC/issues) with a description of the problem and any relevant log output from the app.
+If you run into any issues, ask on the [EmpireHUB Discord server](https://empirecommunity.org/discord) with a description of the problem and any relevant log output from the app.
